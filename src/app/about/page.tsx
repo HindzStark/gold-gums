@@ -1,53 +1,30 @@
-import AboutusDiscover from "@/components/AboutusDiscover";
-import AboutusFounder from "@/components/AboutusFounder";
-import AboutusHero from "@/components/AboutusHero";
-import AboutusJourney from "@/components/AboutusJourney";
-import Firms from "@/components/Firms";
+import type { Metadata } from "next";
+import PageHero from "@/components/shared/PageHero";
+import { Firms, Leaders, Story, Timeline, Upcoming } from "@/components/shared/AboutSections";
 
-
-// Color constants
-const backgroundcolor = "bg-orange-100";
-const headingcolor = "text-orange-950";
-const textcolor = "text-gray-800";
-const iconcolor = "text-red-800";
-const boxcolor = "bg-orange-200";
+export const metadata: Metadata = {
+  title: "About - Gold Gums",
+  description:
+    "Founded in 1999, Gold Gums is Central India's premier manufacturer of industrial adhesives, based in Sagar, Madhya Pradesh.",
+};
 
 export default function AboutPage() {
   return (
-    <div>
-      <AboutusHero
-        backgroundcolor={backgroundcolor}
-        headingcolor={headingcolor}
-        textcolor={textcolor}
-        boxcolor={boxcolor}
+    <>
+      <PageHero
+        index="C"
+        eyebrow="About Gold Gums"
+        title="Welcome to Gold Gums, Sagar's adhesive house."
+        italic={["adhesive"]}
+        description="Founded in 1999, Gold Gums has established itself as Central India's premier manufacturer of industrial adhesives. Our mission: innovative, reliable bonding solutions, backed by quality and commitment to our customers."
+        image="/images/process-plant.jpg"
+        crumbs={[{ href: "/about", label: "About" }]}
       />
-      <AboutusJourney
-        backgroundcolor={backgroundcolor}
-        headingcolor={headingcolor}
-        textcolor={textcolor}
-        iconcolor={iconcolor}
-        boxcolor={boxcolor}
-      />
-      <AboutusFounder
-        backgroundcolor={backgroundcolor}
-        headingcolor={headingcolor}
-        textcolor={textcolor}
-        iconcolor={iconcolor}
-        boxcolor={boxcolor}
-      />
-      <Firms
-        backgroundcolor={backgroundcolor}
-        headingcolor={headingcolor}
-        textcolor={textcolor}
-        iconcolor={iconcolor}
-        boxcolor={boxcolor}
-      />
-      <AboutusDiscover
-        backgroundcolor={backgroundcolor}
-        headingcolor={headingcolor}
-        textcolor={textcolor}
-        iconcolor={iconcolor}
-      />
-    </div>
+      <Story />
+      <Timeline />
+      <Leaders />
+      <Firms />
+      <Upcoming />
+    </>
   );
 }

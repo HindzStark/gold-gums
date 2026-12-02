@@ -1,45 +1,27 @@
-import ContactFAQs from "@/components/ContactFAQs";
-import ContactForm from "@/components/ContactForm";
-import ContactHero from "@/components/ContactHero";
-import ContactLocation from "@/components/ContactLocation";
+import type { Metadata } from "next";
+import PageHero from "@/components/shared/PageHero";
+import { Channels, ContactForm, FAQs, Locations } from "@/components/shared/ContactSections";
 
-
-const backgroundcolor = "bg-orange-100";
-const headingcolor = "text-orange-950";
-const textcolor = "text-gray-800";
-const iconcolor = "text-red-800";
-const boxcolor = "bg-orange-200";
+export const metadata: Metadata = {
+  title: "Contact - Gold Gums",
+  description: "Reach Gold Gums in Sagar, MP for adhesive enquiries, samples, pricing and support.",
+};
 
 export default function ContactPage() {
-    return (
-        <div>
-            <ContactHero
-                backgroundcolor={backgroundcolor}
-                headingcolor={headingcolor}
-                textcolor={textcolor}
-                boxcolor={boxcolor}
-            />
-            <ContactLocation
-                backgroundcolor={backgroundcolor}
-                headingcolor={headingcolor}
-                textcolor={textcolor}
-                iconcolor={iconcolor}
-                boxcolor={boxcolor}
-            />
-            <ContactForm
-                backgroundcolor={backgroundcolor}
-                headingcolor={headingcolor}
-                textcolor={textcolor}
-                iconcolor={iconcolor}
-                boxcolor={boxcolor}
-            />
-            <ContactFAQs
-                backgroundcolor={backgroundcolor}
-                headingcolor={headingcolor}
-                textcolor={textcolor}
-                iconcolor={iconcolor}
-                boxcolor={boxcolor}
-            />
-        </div>
-    );
+  return (
+    <>
+      <PageHero
+        index="D"
+        eyebrow="Contact"
+        title="Get in touch with us."
+        italic={["touch"]}
+        description="We're here to help with enquiries, support and product information. Reach out today: samples are available on request."
+        crumbs={[{ href: "/contact", label: "Contact" }]}
+      />
+      <Channels />
+      <Locations />
+      <ContactForm />
+      <FAQs />
+    </>
+  );
 }
